@@ -137,6 +137,7 @@ import com.simibubi.create.content.kinetics.gantry.GantryShaftBlock;
 import com.simibubi.create.content.kinetics.gauge.GaugeBlock;
 import com.simibubi.create.content.kinetics.gauge.GaugeGenerator;
 import com.simibubi.create.content.kinetics.gearbox.GearboxBlock;
+import com.simibubi.create.content.kinetics.generic.largerolling.GenericLargeRollerControllerBlock;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlock;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmItem;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlock;
@@ -144,6 +145,8 @@ import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorGenerator;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlock;
+import com.simibubi.create.content.kinetics.roller.RollingWheelBlock;
+import com.simibubi.create.content.kinetics.roller.RollingWheelControllerBlock;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawGenerator;
 import com.simibubi.create.content.kinetics.saw.SawMovementBehaviour;
@@ -705,6 +708,31 @@ public class AllBlocks {
 				.pushReaction(PushReaction.BLOCK))
 			.blockstate((c, p) -> p.getVariantBuilder(c.get())
 				.forAllStatesExcept(BlockStateGen.mapToAir(p), CrushingWheelControllerBlock.FACING))
+			.register();
+
+	public static final BlockEntry<RollingWheelBlock> ROLLING_WHEEL =
+		REGISTRATE.block("rolling_wheel", RollingWheelBlock::new)
+			.properties(p -> p.mapColor(MapColor.METAL))
+			.initialProperties(SharedProperties::stone)
+			.properties(BlockBehaviour.Properties::noOcclusion)
+			.transform(pickaxeOnly())
+			.blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
+			.addLayer(() -> RenderType::cutoutMipped)
+			.transform(CStress.setImpact(8.0))
+			.item()
+			.transform(customItemModel())
+			.register();
+
+	public static final BlockEntry<RollingWheelControllerBlock> ROLLING_WHEEL_CONTROLLER =
+		REGISTRATE.block("rolling_wheel_controller", RollingWheelControllerBlock::new)
+			.properties(p -> p.mapColor(MapColor.STONE)
+				.noOcclusion()
+				.noLootTable()
+				.air()
+				.noCollission()
+				.pushReaction(PushReaction.BLOCK))
+			.blockstate((c, p) -> p.getVariantBuilder(c.get())
+				.forAllStatesExcept(BlockStateGen.mapToAir(p), GenericLargeRollerControllerBlock.FACING))
 			.register();
 
 	public static final BlockEntry<MechanicalPressBlock> MECHANICAL_PRESS =
